@@ -1,0 +1,151 @@
+[
+  {
+    "id": "rv-2001",
+    "name": "Marcus T.",
+    "rating": 5,
+    "title": "Smooth repo purchase",
+    "message": "Found a lender-recovered SUV, submitted an inquiry, and got clear next steps the same day. Photos and mileage matched what was listed.",
+    "stock": "NR-1001",
+    "createdAt": "2026-10-28T15:20:00.000Z",
+    "badge": "Local Guide",
+    "avatar": "https://i.pravatar.cc/96?img=12"
+  },
+  {
+    "id": "rv-2002",
+    "name": "Alicia R.",
+    "rating": 5,
+    "title": "Helpful financing guidance",
+    "message": "Applied for financing with my preferred down payment and received follow-up quickly. Terms depended on lender approval as expected, but the process was clear.",
+    "stock": "",
+    "createdAt": "2026-10-21T11:05:00.000Z",
+    "avatar": "https://i.pravatar.cc/96?img=47"
+  },
+  {
+    "id": "rv-2003",
+    "name": "Jordan K.",
+    "rating": 4,
+    "title": "Transparent listings",
+    "message": "Appreciated that the inventory focuses on repossessed and bank-recovered vehicles. Specs were easy to compare before I reached out.",
+    "stock": "NR-1015",
+    "createdAt": "2026-10-14T18:40:00.000Z",
+    "badge": "Local Guide"
+  },
+  {
+    "id": "rv-2004",
+    "name": "Priya S.",
+    "rating": 5,
+    "title": "Great remote buying experience",
+    "message": "Bought out of state. The team walked me through title timing and helped coordinate transport quotes after we agreed on the vehicle.",
+    "stock": "NR-1022",
+    "createdAt": "2026-10-08T09:12:00.000Z",
+    "avatar": "https://i.pravatar.cc/96?img=32"
+  },
+  {
+    "id": "rv-2005",
+    "name": "Derek M.",
+    "rating": 5,
+    "title": "Fair asking prices",
+    "message": "Compared a few repo trucks here against retail listings nearby. Pricing felt competitive and the disclosure on availability was honest.",
+    "stock": "NR-1030",
+    "createdAt": "2026-09-30T16:45:00.000Z",
+    "avatar": "https://i.pravatar.cc/96?img=15"
+  },
+  {
+    "id": "rv-2006",
+    "name": "Samantha L.",
+    "rating": 4,
+    "title": "Clear communication",
+    "message": "Questions about paperwork were answered within a business day. Would have liked one more interior photo, but overall a solid experience.",
+    "stock": "NR-1008",
+    "createdAt": "2026-09-22T13:18:00.000Z"
+  },
+  {
+    "id": "rv-2007",
+    "name": "Chris P.",
+    "rating": 5,
+    "title": "Exactly as described",
+    "message": "Odometer and trim matched the listing. Inquiry form was simple and a specialist confirmed the unit was still available before I traveled.",
+    "stock": "NR-1041",
+    "createdAt": "2026-09-15T20:02:00.000Z",
+    "badge": "Local Guide",
+    "avatar": "https://i.pravatar.cc/96?img=33"
+  },
+  {
+    "id": "rv-2008",
+    "name": "Nina V.",
+    "rating": 5,
+    "title": "Fast response time",
+    "message": "Submitted a contact request Friday evening and heard back Monday morning with next steps for a bank-recovered sedan.",
+    "stock": "",
+    "createdAt": "2026-09-09T08:55:00.000Z",
+    "avatar": "https://i.pravatar.cc/96?img=5"
+  },
+  {
+    "id": "rv-2009",
+    "name": "Omar H.",
+    "rating": 4,
+    "title": "Good financing support",
+    "message": "The financing application was straightforward and follow-up was professional. Final terms depended on lender approval as expected.",
+    "stock": "NR-1012",
+    "createdAt": "2026-08-29T14:27:00.000Z"
+  },
+  {
+    "id": "rv-2010",
+    "name": "Elena G.",
+    "rating": 5,
+    "title": "Would buy again",
+    "message": "Second purchase through the marketplace. Still appreciate that they focus on repossessed inventory instead of ordinary used-car fluff.",
+    "stock": "NR-1055",
+    "createdAt": "2026-08-18T10:33:00.000Z",
+    "badge": "Local Guide",
+    "avatar": "https://i.pravatar.cc/96?img=20"
+  },
+  {
+    "id": "rv-2011",
+    "name": "Tyler B.",
+    "rating": 3,
+    "title": "Process took longer than expected",
+    "message": "Vehicle was solid, but title paperwork took longer than I hoped. Communication stayed consistent, which helped.",
+    "stock": "NR-1019",
+    "createdAt": "2026-08-07T17:10:00.000Z"
+  },
+  {
+    "id": "rv-2012",
+    "name": "Rachel W.",
+    "rating": 5,
+    "title": "Easy to browse inventory",
+    "message": "Filters by make, price, and body type made it simple to shortlist SUVs. Detail pages had the specs I needed before inquiring.",
+    "stock": "",
+    "createdAt": "2026-07-28T12:40:00.000Z",
+    "avatar": "https://i.pravatar.cc/96?img=9"
+  },
+  {
+    "id": "rv-2013",
+    "name": "Andre J.",
+    "rating": 5,
+    "title": "Professional from start to finish",
+    "message": "From inquiry to bill of sale, everything felt organized. Transport quote came through after purchase terms were set.",
+    "stock": "NR-1060",
+    "createdAt": "2026-07-16T19:05:00.000Z",
+    "avatar": "https://i.pravatar.cc/96?img=68"
+  },
+  {
+    "id": "rv-2014",
+    "name": "Mia C.",
+    "rating": 4,
+    "title": "Helpful with title questions",
+    "message": "I was nervous about repo titles. They explained status clearly during inquiry so I could decide with full information.",
+    "stock": "NR-1027",
+    "createdAt": "2026-07-05T09:48:00.000Z"
+  },
+  {
+    "id": "rv-2015",
+    "name": "Kevin D.",
+    "rating": 5,
+    "title": "Best repo marketplace I\u2019ve used",
+    "message": "Clean listings, realistic photos, and no pressure tactics. Shared the site with a coworker looking for a work truck.",
+    "stock": "NR-1033",
+    "createdAt": "2026-06-24T15:22:00.000Z",
+    "badge": "Local Guide"
+  }
+]

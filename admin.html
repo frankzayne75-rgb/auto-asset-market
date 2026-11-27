@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | Auto Asset Market</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0f0f0f" />
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <section class="admin-login" id="admin-login">
+      <form class="admin-login-card" id="login-form" autocomplete="off">
+        <div class="admin-login-brand">
+          <img src="images/logo-aam.png" alt="" width="56" height="56" />
+          <div>
+            <strong>Auto Asset Market</strong>
+            <span>Admin console</span>
+          </div>
+        </div>
+        <h1>Sign in</h1>
+        <p>Manage inventory, inquiries, reviews, and site settings for this marketplace.</p>
+        <div class="admin-field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required autofocus />
+        </div>
+        <p class="admin-error" id="login-error" aria-live="polite"></p>
+        <button class="admin-btn admin-btn-primary" type="submit" style="width:100%">Unlock Admin</button>
+      </form>
+    </section>
+
+    <button class="admin-btn admin-btn-ghost admin-btn-sm admin-mobile-toggle admin-hidden" id="btn-mobile-nav" type="button">Menu</button>
+
+    <div class="admin-shell admin-hidden" id="admin-app">
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar-brand">
+          <img src="images/logo-aam.png" alt="" width="44" height="44" />
+          <div>
+            <strong>AAM Admin</strong>
+            <span>Inventory &amp; leads</span>
+          </div>
+        </div>
+        <nav class="admin-nav" aria-label="Admin">
+          <button type="button" class="active" data-view="dashboard">Dashboard</button>
+          <button type="button" data-view="inventory">Vehicles</button>
+          <button type="button" data-view="inquiries">Inquiries <span id="inq-badge"></span></button>
+          <button type="button" data-view="reviews">Reviews</button>
+          <button type="button" data-view="settings">Settings</button>
+        </nav>
+        <div class="admin-sidebar-foot">
+          <a class="admin-btn admin-btn-ghost admin-btn-sm" href="index.html">View website</a>
+          <button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" id="btn-logout">Log out</button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <section id="view-dashboard">
+          <div class="admin-topbar">
+            <div>
+              <h1>Dashboard</h1>
+              <p>Live snapshot of inventory, buyer leads, and homepage placements.</p>
+            </div>
+            <div class="admin-actions">
+              <a class="admin-btn admin-btn-ghost" href="inventory.html">Open inventory</a>
+              <button class="admin-btn admin-btn-primary" type="button" data-jump="inventory">Manage vehicles</button>
+            </div>
+          </div>
+          <div class="admin-stats" id="dashboard-stats"></div>
+          <div class="admin-panel" style="padding:1rem">
+            <h2 style="margin:0 0 0.6rem;font-family:Outfit,sans-serif;font-size:1.1rem">Quick actions</h2>
+            <div class="admin-actions">
+              <button class="admin-btn admin-btn-primary" type="button" id="dash-add-vehicle">Add vehicle</button>
+              <button class="admin-btn admin-btn-ghost" type="button" data-jump="inquiries">Review inquiries</button>
+              <button class="admin-btn admin-btn-ghost" type="button" data-jump="reviews">Moderate reviews</button>
+              <button class="admin-btn admin-btn-ghost" type="button" id="dash-export">Export vehicles JSON</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-inventory" class="admin-hidden">
+          <div class="admin-topbar">
+            <div>
+              <h1>Vehicles</h1>
+              <p>Add, edit, upload photos, or remove listings. Changes update the live site in this browser immediately.</p>
+            </div>
+            <div class="admin-actions">
+              <button class="admin-btn admin-btn-ghost" type="button" id="btn-export-vehicles">Export JSON</button>
+              <button class="admin-btn admin-btn-ghost" type="button" id="btn-import-vehicles">Import JSON</button>
+              <input id="import-file" type="file" accept="application/json,.json" hidden />
+              <button class="admin-btn admin-btn-ghost" type="button" id="btn-reset-seed">Restore seed cars</button>
+              <button class="admin-btn admin-btn-primary" type="button" id="btn-add-vehicle">Add vehicle</button>
+            </div>
+          </div>
+          <div class="admin-stats" id="inventory-stats"></div>
+          <div class="admin-inventory-toolbar">
+            <label class="admin-search" for="vehicle-search">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" id="vehicle-search" placeholder="Search by make, model, stock, VIN, year, status…" autocomplete="off" />
+            </label>
+            <p class="admin-search-meta" id="vehicle-search-meta" hidden></p>
+          </div>
+          <div class="admin-panel">
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Vehicle</th>
+                    <th>Stock</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Home</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="vehicle-table-body"></tbody>
+              </table>
+            </div>
+            <div class="admin-empty admin-hidden" id="vehicle-empty">No vehicles yet. Add your first listing.</div>
+          </div>
+        </section>
+
+        <section id="view-inquiries" class="admin-hidden">
+          <div class="admin-topbar">
+            <div>
+              <h1>Inquiries</h1>
+              <p>Messages from vehicle pages, contact forms, saved multi-vehicle requests, and financing applications.</p>
+            </div>
+            <div class="admin-actions">
+              <button class="admin-btn admin-btn-ghost" type="button" id="btn-mark-all-read">Mark all read</button>
+              <button class="admin-btn admin-btn-danger" type="button" id="btn-clear-inquiries">Clear all</button>
+            </div>
+          </div>
+          <div class="admin-panel" id="inquiry-list"></div>
+        </section>
+
+        <section id="view-reviews" class="admin-hidden">
+          <div class="admin-topbar">
+            <div>
+              <h1>Reviews</h1>
+              <p>Seed reviews plus buyer reviews posted in this browser. Delete any review that should not stay public.</p>
+            </div>
+            <div class="admin-actions">
+              <button class="admin-btn admin-btn-ghost" type="button" id="btn-clear-local-reviews">Clear local reviews</button>
+            </div>
+          </div>
+          <div class="admin-panel" id="review-list-admin"></div>
+        </section>
+
+        <section id="view-settings" class="admin-hidden">
+          <div class="admin-topbar">
+            <div>
+              <h1>Settings</h1>
+              <p>Password, sales email, and optional form delivery endpoint for inquiries and financing.</p>
+            </div>
+          </div>
+          <form class="admin-settings" id="settings-form">
+            <div class="admin-panel">
+              <div class="admin-field">
+                <label for="set-email">Public sales email</label>
+                <input id="set-email" name="email" type="email" required />
+              </div>
+              <div class="admin-field">
+                <label for="set-endpoint">Form endpoint (FlowForm / Formspree)</label>
+                <input id="set-endpoint" name="formEndpoint" type="url" placeholder="https://flowform.to/you@email.com" />
+              </div>
+              <div class="admin-field">
+                <label for="set-password">Admin password</label>
+                <input id="set-password" name="adminPassword" type="text" required />
+              </div>
+              <button class="admin-btn admin-btn-primary" type="submit">Save settings</button>
+              <p class="admin-muted" id="settings-status" style="margin:0.7rem 0 0"></p>
+            </div>
+            <div class="admin-panel">
+              <h2 style="margin:0 0 0.5rem;font-family:Outfit,sans-serif;font-size:1.05rem">Deploy inventory</h2>
+              <p class="admin-muted" style="margin:0 0 0.8rem">Admin edits stay in this browser. Export vehicles JSON and replace <code>data/vehicles.json</code> before uploading the site to hosting.</p>
+              <button class="admin-btn admin-btn-ghost" type="button" id="btn-export-settings">Export vehicles JSON</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div class="admin-drawer-backdrop admin-hidden" id="drawer-backdrop"></div>
+    <aside class="admin-drawer admin-hidden" id="vehicle-drawer" aria-hidden="true">
+      <div class="admin-drawer-header">
+        <h2 id="drawer-title">Edit vehicle</h2>
+        <button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" id="btn-close-drawer">Close</button>
+      </div>
+      <form class="admin-drawer-body" id="vehicle-form">
+        <input type="hidden" name="id" id="v-id" />
+        <div class="admin-grid-3">
+          <div class="admin-field"><label for="v-year">Year</label><input id="v-year" name="year" type="number" min="1980" max="2035" required /></div>
+          <div class="admin-field"><label for="v-make">Make</label><input id="v-make" name="make" required /></div>
+          <div class="admin-field"><label for="v-model">Model</label><input id="v-model" name="model" required /></div>
+        </div>
+        <div class="admin-grid-2">
+          <div class="admin-field"><label for="v-trim">Trim</label><input id="v-trim" name="trim" /></div>
+          <div class="admin-field"><label for="v-type">Body type</label><input id="v-type" name="type" placeholder="SUV, Sedan, Truck…" /></div>
+        </div>
+        <div class="admin-grid-3">
+          <div class="admin-field"><label for="v-price">Price (USD)</label><input id="v-price" name="price" type="number" min="0" step="1" required /></div>
+          <div class="admin-field"><label for="v-mileage">Mileage</label><input id="v-mileage" name="mileage" type="number" min="0" step="1" required /></div>
+          <div class="admin-field">
+            <label for="v-availability">Availability</label>
+            <select id="v-availability" name="availability">
+              <option value="available">Available</option>
+              <option value="pending">Pending</option>
+              <option value="sold">Sold</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-grid-2">
+          <div class="admin-field"><label for="v-transmission">Transmission</label><input id="v-transmission" name="transmission" value="Automatic" /></div>
+          <div class="admin-field"><label for="v-fuel">Fuel</label><input id="v-fuel" name="fuel" value="Gasoline" /></div>
+          <div class="admin-field"><label for="v-color">Color</label><input id="v-color" name="color" /></div>
+          <div class="admin-field"><label for="v-drivetrain">Drivetrain</label><input id="v-drivetrain" name="drivetrain" /></div>
+          <div class="admin-field"><label for="v-vin">VIN</label><input id="v-vin" name="vin" maxlength="32" autocomplete="off" spellcheck="false" placeholder="17-character VIN" /></div>
+          <div class="admin-field"><label for="v-condition">Condition</label><input id="v-condition" name="condition" value="Repo" /></div>
+          <div class="admin-field"><label for="v-titleStatus">Title status</label><input id="v-titleStatus" name="titleStatus" placeholder="Clean Title" /></div>
+          <div class="admin-field"><label for="v-storageArea">State / storage</label><input id="v-storageArea" name="storageArea" placeholder="Texas" /></div>
+        </div>
+        <fieldset class="admin-home-section">
+          <legend>Homepage</legend>
+          <p class="admin-home-hint">Only <strong>Available</strong> vehicles appear publicly. Featured and recent control home-page placement.</p>
+          <label class="admin-check">
+            <input type="checkbox" id="v-featured" name="featured" value="true" />
+            <span><strong>Featured spotlight</strong><small>Show in Featured Vehicles</small></span>
+          </label>
+          <label class="admin-check">
+            <input type="checkbox" id="v-recent" name="recent" value="true" />
+            <span><strong>Recently added</strong><small>Show in Fresh Inventory</small></span>
+          </label>
+        </fieldset>
+        <div class="admin-field"><label for="v-description">Description</label><textarea id="v-description" name="description"></textarea></div>
+        <div class="admin-field"><label for="v-damageNotes">Damage notes</label><textarea id="v-damageNotes" name="damageNotes"></textarea></div>
+        <div class="admin-grid-2">
+          <div class="admin-field"><label for="v-historyReportUrl">History report URL</label><input id="v-historyReportUrl" name="historyReportUrl" type="url" placeholder="https://…" /></div>
+          <div class="admin-field"><label for="v-historyReportLabel">History report label</label><input id="v-historyReportLabel" name="historyReportLabel" /></div>
+        </div>
+
+        <div class="admin-field">
+          <label>Photos</label>
+          <p class="admin-muted" style="margin:0">Max 7 photos. Upload files (stored in this browser) or paste https image URLs. For production hosting, prefer CDN URLs and export JSON.</p>
+          <div class="admin-upload">
+            <div>Choose JPG, PNG, or WEBP files</div>
+            <input id="v-images" type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple />
+          </div>
+          <div class="admin-grid-2" style="margin-top:0.75rem;align-items:end">
+            <div class="admin-field" style="margin-bottom:0">
+              <label for="v-image-url">Or paste image URL</label>
+              <input id="v-image-url" type="url" placeholder="https://…" />
+            </div>
+            <button class="admin-btn admin-btn-ghost" type="button" id="btn-add-image-url">Add URL</button>
+          </div>
+          <div class="admin-images" id="image-preview"></div>
+        </div>
+
+        <div class="admin-field">
+          <label for="v-video">Video (YouTube id or URL)</label>
+          <input id="v-video" name="video" type="text" placeholder="https://youtu.be/… or 11-character id" />
+          <div id="video-preview" class="admin-video-preview"></div>
+          <button class="admin-btn admin-btn-ghost admin-btn-sm" type="button" id="btn-clear-video" style="margin-top:0.45rem">Remove video</button>
+        </div>
+      </form>
+      <div class="admin-drawer-foot">
+        <button class="admin-btn admin-btn-ghost" type="button" id="btn-cancel-drawer">Cancel</button>
+        <button class="admin-btn admin-btn-primary" type="button" id="btn-save-vehicle">Save vehicle</button>
+      </div>
+    </aside>
+
+    <script src="js/config.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

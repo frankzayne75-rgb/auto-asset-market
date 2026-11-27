@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buyer Reviews | Auto Asset Market</title>
+    <meta name="description" content="Buyer experiences with repossessed vehicle listings, inquiries, financing support, and purchase coordination." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="dns-prefetch" href="https://images.pexels.com" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="css/site.css?v=2" />
+  </head>
+  <body data-page="reviews">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container-wide nav">
+        <a class="logo" href="index.html" aria-label="Auto Asset Market home">
+          <img src="images/logo-aam.png" alt="Auto Asset Market logo" width="64" height="64" />
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="inventory.html">Inventory</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="shipping.html">Shipping</a>
+          <a href="about.html">About</a>
+          <a href="financing.html">Financing</a>
+          <a href="reviews.html" class="active">Reviews</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn-nav btn-nav-saved" href="saved.html">Saved <span class="saved-count" data-saved-count>0</span></a>
+          <a class="btn-nav" href="financing.html">Apply for Financing</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="nav-toggle-label">Menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">Home</a> / Reviews</p><h1>Buyer reviews</h1><p>Reviews reflect buyer experiences with listings, inquiries, financing support, and purchase coordination.</p></div></section>
+      <section class="section"><div class="container reviews-layout">
+        <aside class="panel">
+          <p class="eyebrow">Overall rating</p>
+          <div class="score">4.8</div>
+          <div class="stars" aria-label="4.8 out of 5">★★★★★</div>
+          <p>5,120 reviews</p>
+          <div id="review-histogram"></div>
+        </aside>
+        <div>
+          <div class="toolbar">
+            <p id="review-showing" class="results-count" style="margin:0">Loading reviews…</p>
+            <label style="min-width:200px">Sort reviews
+              <select id="review-sort">
+                <option value="relevant">Most relevant</option>
+                <option value="newest">Newest</option>
+                <option value="highest">Highest rating</option>
+                <option value="lowest">Lowest rating</option>
+              </select>
+            </label>
+          </div>
+          <div id="review-list"></div>
+          <form class="panel" id="review-form" novalidate>
+            <p class="eyebrow">Share Feedback</p>
+            <h2>Write a review</h2>
+            <p>Rate your experience and help other buyers.</p>
+            <label>Your name *<input name="name" required /></label>
+            <div>Rating *
+              <div class="star-input" role="group" aria-label="Star rating">
+                <button type="button" data-star="1" aria-label="1 star">★</button>
+                <button type="button" data-star="2" aria-label="2 stars">★</button>
+                <button type="button" data-star="3" aria-label="3 stars">★</button>
+                <button type="button" data-star="4" aria-label="4 stars">★</button>
+                <button type="button" data-star="5" aria-label="5 stars">★</button>
+              </div>
+              <input class="hp" name="rating" required />
+            </div>
+            <label>Review title *<input name="title" required /></label>
+            <label>Email (optional)<input type="email" name="email" /></label>
+            <label>Stock / listing ID (optional)<input name="stock" /></label>
+            <label>Your review *<textarea name="message" required maxlength="1200" rows="5"></textarea></label>
+            <p class="form-note" id="review-count">0 / 1200</p>
+            <label class="check"><input type="checkbox" name="consent" required /> I confirm this review is based on my own experience and may be shown publicly. *</label>
+            <button class="btn btn-dark" type="submit">Post review</button>
+            <p class="form-error" hidden></p>
+            <p id="review-success" hidden><strong>Review posted.</strong> Thank you — your feedback is now visible above on this browser.</p>
+          </form>
+        </div>
+      </div></section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html"><img src="images/logo-aam.png" alt="Auto Asset Market" width="64" height="64" /></a>
+          <p>Auto Asset Market — repossessed vehicles, bank-recovered cars, and lender-owned inventory from verified sellers.</p>
+          <div class="footer-cta-row">
+            <a class="footer-cta-primary" href="inventory.html">Browse Vehicles</a>
+            <a class="footer-cta-ghost" href="mailto:sales@autoassetmarket.com">sales@autoassetmarket.com</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="inventory.html">Inventory</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="shipping.html">Shipping</a>
+          <a href="about.html">About Us</a>
+          <a href="financing.html">Financing</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Buyers</h4>
+          <a href="inventory.html">Search Vehicles</a>
+          <a href="saved.html">Saved Vehicles</a>
+          <a href="contact.html">Request Info</a>
+          <a href="faq.html">Title &amp; Transport</a>
+          <a href="financing.html">Apply for Financing</a>
+          <a href="shipping.html">Delivery &amp; Tracking</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="contact.html">Contact</a>
+          <a href="how-it-works.html">Our Process</a>
+          <a href="mailto:sales@autoassetmarket.com">sales@autoassetmarket.com</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="legal.html">Terms &amp; Legal</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 Auto Asset Market. All rights reserved.</span>
+        <span class="footer-legal-links"><a href="privacy.html">Privacy</a> · <a href="legal.html">Legal</a></span>
+      </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/store.js?v=1"></script>
+    <script defer src="js/site.js?v=3"></script>
+  </body>
+</html>

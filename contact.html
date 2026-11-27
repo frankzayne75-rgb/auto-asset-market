@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact a Repo Specialist | Auto Asset Market</title>
+    <meta name="description" content="Ask about availability, pricing, title paperwork, financing, or transport. We typically respond within one business day." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="dns-prefetch" href="https://images.pexels.com" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="css/site.css?v=2" />
+  </head>
+  <body data-page="contact">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container-wide nav">
+        <a class="logo" href="index.html" aria-label="Auto Asset Market home">
+          <img src="images/logo-aam.png" alt="Auto Asset Market logo" width="64" height="64" />
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="inventory.html">Inventory</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="shipping.html">Shipping</a>
+          <a href="about.html">About</a>
+          <a href="financing.html">Financing</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html" class="active">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn-nav btn-nav-saved" href="saved.html">Saved <span class="saved-count" data-saved-count>0</span></a>
+          <a class="btn-nav" href="financing.html">Apply for Financing</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="nav-toggle-label">Menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">Home</a> / Contact</p><h1>Talk to a repo specialist</h1><p>Questions about a listing, title transfer, financing paperwork, or transport? Reach the team during business hours.</p></div></section>
+      <section class="section"><div class="container contact-grid">
+        <div>
+          <div class="info-card"><h3>Sales Desk</h3><p><a href="mailto:sales@autoassetmarket.com">sales@autoassetmarket.com</a></p></div>
+          <div class="info-card"><h3>Business Hours</h3><p>Monday – Friday: 8:00 AM – 6:00 PM CT<br />Saturday: 9:00 AM – 2:00 PM CT<br />Sunday: Closed</p></div>
+          <div class="info-card"><h3>What to include</h3><p>Preferred contact method and whether you need title, financing, or transport assistance. Stock / listing ID is optional.</p></div>
+          <a class="btn btn-outline-dark" href="inventory.html">Open Inventory</a>
+        </div>
+        <form class="panel" data-form="inquiry" method="post" action="inquiry-submitted.html" novalidate>
+          <p class="eyebrow">Buyer Request</p>
+          <h2>Submit Your Inquiry</h2>
+          <p>Complete the form below. We typically respond within one business day.</p>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-label="Company website" />
+          <div class="form-row">
+            <label>Full name *<input name="name" required autocomplete="name" /></label>
+            <label>Phone *<input name="phone" type="tel" required /></label>
+          </div>
+          <label>Email *<input name="email" type="email" required /></label>
+          <label>Inquiry type *
+            <select name="inquiryType" required>
+              <option value="">Select a topic</option>
+              <option value="availability">Vehicle availability</option>
+              <option value="pricing">Pricing &amp; offer</option>
+              <option value="title">Title &amp; paperwork</option>
+              <option value="financing">Financing help</option>
+              <option value="transport">Transport / delivery</option>
+              <option value="inspection">Inspection request</option>
+              <option value="general">General question</option>
+            </select>
+          </label>
+          <label>Stock / listing ID (optional)<input name="stock" /></label>
+          <label>Preferred contact *
+            <select name="contactPref" required>
+              <option value="">Select preference</option>
+              <option value="phone">Phone call</option>
+              <option value="email">Email</option>
+              <option value="text">Text message</option>
+              <option value="either">Either phone or email</option>
+            </select>
+          </label>
+          <label>Best time to reach you
+            <select name="bestTime">
+              <option value="anytime">Anytime</option>
+              <option value="morning">Morning (8 AM – 12 PM)</option>
+              <option value="afternoon">Afternoon (12 PM – 4 PM)</option>
+              <option value="evening">Evening (4 PM – 6 PM)</option>
+            </select>
+          </label>
+          <label>How can we help? *<textarea name="message" required rows="5"></textarea></label>
+          <label class="check"><input type="checkbox" name="consent" required /> I agree to be contacted about this inquiry and understand responses are typically provided within one business day. *</label>
+          <button class="btn btn-dark btn-block" type="submit" data-label="Submit Inquiry"><span class="btn-label">Submit Inquiry</span></button>
+          <p class="form-note">Your information is used only to respond to this request.</p>
+          <p class="form-error" hidden></p>
+        </form>
+      </div></section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html"><img src="images/logo-aam.png" alt="Auto Asset Market" width="64" height="64" /></a>
+          <p>Auto Asset Market — repossessed vehicles, bank-recovered cars, and lender-owned inventory from verified sellers.</p>
+          <div class="footer-cta-row">
+            <a class="footer-cta-primary" href="inventory.html">Browse Vehicles</a>
+            <a class="footer-cta-ghost" href="mailto:sales@autoassetmarket.com">sales@autoassetmarket.com</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="inventory.html">Inventory</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="shipping.html">Shipping</a>
+          <a href="about.html">About Us</a>
+          <a href="financing.html">Financing</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Buyers</h4>
+          <a href="inventory.html">Search Vehicles</a>
+          <a href="saved.html">Saved Vehicles</a>
+          <a href="contact.html">Request Info</a>
+          <a href="faq.html">Title &amp; Transport</a>
+          <a href="financing.html">Apply for Financing</a>
+          <a href="shipping.html">Delivery &amp; Tracking</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="contact.html">Contact</a>
+          <a href="how-it-works.html">Our Process</a>
+          <a href="mailto:sales@autoassetmarket.com">sales@autoassetmarket.com</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="legal.html">Terms &amp; Legal</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 Auto Asset Market. All rights reserved.</span>
+        <span class="footer-legal-links"><a href="privacy.html">Privacy</a> · <a href="legal.html">Legal</a></span>
+      </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/store.js?v=1"></script>
+    <script defer src="js/site.js?v=3"></script>
+  </body>
+</html>

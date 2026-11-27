@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repossessed Vehicle Inventory | Auto Asset Market</title>
+    <meta name="description" content="Filter repossessed cars, trucks, and SUVs by make, price, body type, fuel, and availability." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="dns-prefetch" href="https://images.pexels.com" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="css/site.css?v=2" />
+  </head>
+  <body data-page="inventory">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container-wide nav">
+        <a class="logo" href="index.html" aria-label="Auto Asset Market home">
+          <img src="images/logo-aam.png" alt="Auto Asset Market logo" width="64" height="64" />
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="inventory.html" class="active">Inventory</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="shipping.html">Shipping</a>
+          <a href="about.html">About</a>
+          <a href="financing.html">Financing</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn-nav btn-nav-saved" href="saved.html">Saved <span class="saved-count" data-saved-count>0</span></a>
+          <a class="btn-nav" href="financing.html">Apply for Financing</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="nav-toggle-label">Menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">Home</a> / Inventory</p><h1>Nationwide repo inventory</h1><p>Bank-recovered cars, trucks, and SUVs with photos, mileage, and asking prices.</p></div></section>
+      <section class="section">
+        <div class="container-wide inventory-layout">
+          <aside class="filters" id="filters">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:1.1rem">Filters</h2><button class="text-btn" id="reset-filters" type="button">Reset</button></div>
+            <h3>Brands</h3><div class="check-list" id="filter-brands"></div>
+            <h3>Body Type</h3><div class="check-list" id="filter-types"></div>
+            <h3>Transmission</h3>
+            <select id="filter-transmission"><option value="">All</option><option>Automatic</option><option>Manual</option></select>
+            <h3>Fuel Type</h3>
+            <select id="filter-fuel"><option value="">All</option><option>Gasoline</option><option>Electric</option><option>Hybrid</option><option>Diesel</option></select>
+            <h3>Price Range (USD)</h3>
+            <div class="price-inputs"><input id="min-price" type="number" min="0" placeholder="Min" /><input id="max-price" type="number" min="0" placeholder="Max" /></div>
+            <h3>Condition</h3>
+            <select id="filter-condition"><option value="">All</option><option>Repo</option></select>
+            <h3>Availability</h3>
+            <div id="filter-availability">
+              <label><input type="checkbox" name="availability" value="available" /> Available</label>
+              <label><input type="checkbox" name="availability" value="pending" /> Pending Sale</label>
+              <label><input type="checkbox" name="availability" value="sold" /> Sold</label>
+            </div>
+          </aside>
+          <div>
+            <div class="toolbar">
+              <button class="btn btn-outline-dark btn-sm filter-toggle" id="filter-toggle" type="button">Show Filters</button>
+              <input id="inventory-search" type="search" placeholder="Search make, model, title, or keyword" aria-label="Search inventory" />
+              <select id="sort-select" aria-label="Sort inventory">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="year-desc">Year: Newest</option>
+                <option value="mileage">Mileage: Lowest</option>
+              </select>
+            </div>
+            <p class="results-count" id="results-count">Loading inventory…</p>
+            <div id="inventory-grid" class="vehicle-grid"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html"><img src="images/logo-aam.png" alt="Auto Asset Market" width="64" height="64" /></a>
+          <p>Auto Asset Market — repossessed vehicles, bank-recovered cars, and lender-owned inventory from verified sellers.</p>
+          <div class="footer-cta-row">
+            <a class="footer-cta-primary" href="inventory.html">Browse Vehicles</a>
+            <a class="footer-cta-ghost" href="mailto:sales@autoassetmarket.com">sales@autoassetmarket.com</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="inventory.html">Inventory</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="shipping.html">Shipping</a>
+          <a href="about.html">About Us</a>
+          <a href="financing.html">Financing</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Buyers</h4>
+          <a href="inventory.html">Search Vehicles</a>
+          <a href="saved.html">Saved Vehicles</a>
+          <a href="contact.html">Request Info</a>
+          <a href="faq.html">Title &amp; Transport</a>
+          <a href="financing.html">Apply for Financing</a>
+          <a href="shipping.html">Delivery &amp; Tracking</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="contact.html">Contact</a>
+          <a href="how-it-works.html">Our Process</a>
+          <a href="mailto:sales@autoassetmarket.com">sales@autoassetmarket.com</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="legal.html">Terms &amp; Legal</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 Auto Asset Market. All rights reserved.</span>
+        <span class="footer-legal-links"><a href="privacy.html">Privacy</a> · <a href="legal.html">Legal</a></span>
+      </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/store.js?v=1"></script>
+    <script defer src="js/site.js?v=3"></script>
+  </body>
+</html>
